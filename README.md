@@ -144,10 +144,6 @@ As required by Rulebook Section 7.2:
 | Shahanawaz Shatil | Ahsanullah University of Science and Technology | Member |
 | Akib Al Muyeed | Ahsanullah University of Science and Technology | Member |
 
-## License
-
-This project is released under the **MIT License**.
-
 ---
 
 *Built for Aethermind 2026, hosted by the BRAC University Computer Club (BUCC).*
