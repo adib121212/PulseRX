@@ -1,0 +1,31 @@
+/* theme.css — নীল থিম (হালকা রঙিন)। রেফারেন্স: assets/images/theme-reference/
+   সাইটের কালো/ধূসর হার্ডকোডেড রঙগুলো এখানে নীলাভ রঙে বদলানো হয়েছে (class নাম একই, শুধু রং)। */
+:root{--blue:#1F63B0;--blue-hover:#174F95;--blue-light:#5B9BEF;--ink:#0E2238;--ink-border:#16365D;--ink-soft:#3B5578;--tint:#E2ECFA;--tint-2:#E3EDFB;--line:#B4CDEE;}
+html body ::selection{background:#1F63B0;color:#fff}
+html body .bg-\[\#0A0A0A\]{background-color:#1F63B0}
+html body .bg-\[\#EDEDED\]{background-color:#D9E6F8}
+html body .bg-\[\#F6F6F6\]{background-color:#E2ECFA}
+html body .border-\[\#0A0A0A\]{border-color:#16365D}
+html body .border-\[\#D4D4D4\]{border-color:#B4CDEE}
+html body .border-\[\#E5E5E5\]{border-color:#C5D8F1}
+html body .group:hover .group-hover\:text-\[\#0A0A0A\]{color:#0E2238}
+html body .hover\:bg-\[\#0A0A0A\]:hover{background-color:#1F63B0}
+html body .hover\:bg-\[\#F6F6F6\]:hover{background-color:#D4E4F8}
+html body .hover\:bg-\[\#FAFAFA\]:hover{background-color:#E9F1FC}
+html body .hover\:text-\[\#0A0A0A\]:hover{color:#0E2238}
+html body .text-\[\#0A0A0A\]{color:#0E2238}
+html body .text-\[\#4A4A4A\]{color:#3B5578}
+html body .text-\[\#A3A3A3\]{color:#8FA3BD}
+html body .hover\:bg-neutral-800:hover{background-color:#174F95}
+html body .group:hover .group-hover\:bg-neutral-800{background-color:#174F95}
+html body .bg-black\/50{background-color:rgba(14,34,56,.55)}
+html body .text-\[\#A3A3A3\]{color:#8FA3BD}
+
+/* ---------- আরও নীলাভ: পেজ-সেকশন, হেডার, ফুটার ও ডিসক্লেইমার ---------- */
+html body { background-color: #EAF2FC; }
+html body section.bg-white, html body footer.bg-white { background-color: #EAF2FC; }
+html body #view-home > div:first-child { background-color: #EAF2FC; }
+html body #site-header { background-color: rgba(222,235,251,.94); }
+html body #site-header .nav-drawer { background-color: #DEEBFB; }
+html body .disclaimer-box { background-color: #FFFFFF; border-left: 8px solid #1F63B0; }
+html body .disclaimer-icon { background-image: linear-gradient(160deg,#3A86D8,#1F63B0 60%,#174F95); }

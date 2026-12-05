@@ -1,0 +1,167 @@
+    <!-- -------------------------------------------------------------------
+         ভিউ ১: হোম ("হোম")
+         - ব্র্যান্ড ব্লক, সংক্ষিপ্ত বিবরণ, ঠিক নিচে অনুভূমিক লাইন ও পাশাপাশি ট্যাব
+         - অন্যান্য ভিউতে এই ব্লকটি নেই
+    -------------------------------------------------------------------- -->
+    <section id="view-home" class="page-view view-enter w-full">
+      <div class="bg-white bg-medical-grid border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- হোম পেজের মূল পরিচিতি ব্লক (টেক্সচার ব্যাকগ্রাউন্ড শুধু এই ব্লকের ভেতরে) -->
+          <div class="w-full hero-intro">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] text-xs font-bold text-[#0A0A0A] mb-3">
+              <span class="w-2 h-2 rounded-full bg-[#0A0A0A]"></span>
+              <span>নিরপেক্ষ প্রেসক্রিপশন অডিট ও স্মার্ট ওষুধের দাম তুলনা</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
+              AetherMed | অ্যাথারমেড
+            </h1>
+
+            <p class="mt-3 text-sm sm:text-lg text-[#4A4A4A] leading-relaxed max-w-4xl">
+              প্রেসক্রিপশনের ছবি আপলোড করে চিকিৎসকের BMDC নিবন্ধন যাচাই করুন, প্রয়োজনীয় ও বাড়তি ওষুধের পার্থক্য বুঝুন, সাশ্রয়ী জেনেরিক বিকল্প দেখুন এবং অনুমোদিত অনলাইন ফার্মেসিগুলোতে প্রতি পিস (Unit Price) ওষুধের দামের তুলনা করুন।
+            </p>
+
+            <!-- বর্ণনার ঠিক নিচে অনুভূমিক বিভাজক লাইন -->
+            <hr class="my-5 sm:my-6 border-t-[1.5px] border-[#0A0A0A]" />
+
+            <!-- লাইনের ঠিক নিচে পাশাপাশি কুইক ট্যাব -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onclick="scrollToHowItWorks()"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors whitespace-nowrap"
+              >
+                কীভাবে কাজ করে
+              </button>
+              <button
+                type="button"
+                onclick="switchView('verify')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                প্রেসক্রিপশন যাচাই
+              </button>
+              <button
+                type="button"
+                onclick="switchView('compare')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                ওষুধের দাম তুলনা
+              </button>
+              <button
+                type="button"
+                onclick="switchView('ads')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                স্বাস্থ্যসেবা বিজ্ঞাপন
+              </button>
+            </div>
+          </div>
+
+          <!-- হিরো মূল কার্ড ও হাইলাইট প্যানেল -->
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+              <div>
+                <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">
+                  ZERO-INVENTORY NEUTRAL AUDIT
+                </span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#0A0A0A] mt-1.5 leading-snug">
+                  অপ্রয়োজনীয় ওষুধ ও বাড়তি খরচ থেকে সুরক্ষিত থাকুন
+                </h2>
+                <p class="mt-3 text-xs sm:text-base text-[#4A4A4A] leading-relaxed">
+                  AetherMed সরাসরি কোনো ওষুধ বিক্রি করে না। ফলে প্রেসক্রিপশন অডিটে কোনো ব্র্যান্ড বা ফার্মেসির পক্ষপাতিত্ব থাকে না—আপনি পান BMDC যাচাই, জেনেরিক বিকল্পের তথ্য এবং প্রতি পিস (Per Unit) দামের নির্ভুল তুলনা।
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-[#E5E5E5] flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onclick="switchView('verify')"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors text-center"
+                >
+                  প্রেসক্রিপশন যাচাই শুরু করুন →
+                </button>
+                <button
+                  type="button"
+                  onclick="switchView('compare')"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#F6F6F6] transition-colors text-center"
+                >
+                  প্রতি পিস দাম তুলনা দেখুন
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-[#D4D4D4]">
+                <span class="font-bold text-xs sm:text-sm text-[#0A0A0A]">মূল সুবিধাসমূহ</span>
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[#0A0A0A] text-white">FREE & UNLIMITED</span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">১. BMDC ডাক্তার নিবন্ধন যাচাই</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">প্রেসক্রিপশনের চিকিৎসক নিবন্ধিত কি না এবং লক্ষণের সাথে ওষুধ সামঞ্জস্যপূর্ণ কি না তা যাচাই।</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">২. সেকেন্ড-অপিনিয়ন অ্যালার্ট ও জেনেরিক বিকল্প</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">অতিরিক্ত অ্যান্টিবায়োটিক বা একই কাজের বাড়তি ওষুধ চিহ্নিত করে সাশ্রয়ী জেনেরিক বিকল্প দেখানো।</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">৩. প্যাক-নরমালাইজড প্রতি পিস মূল্য</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">পাতা, বক্স বা পিসের ভিন্নতা দূর করে প্রতিটি ওষুধের প্রকৃত প্রতি পিস (Unit Price) তুলনা।</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- কীভাবে কাজ করে (৪টি ধাপ) -->
+      <div id="how-it-works-section" class="bg-[#F6F6F6] border-b-[1.5px] border-[#0A0A0A] py-10 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-8">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">HOW IT WORKS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] mt-1">কীভাবে কাজ করে</h2>
+            <p class="text-xs sm:text-base text-[#4A4A4A] mt-1">
+              মাত্র চারটি সহজ ধাপে আপনার প্রেসক্রিপশন বিশ্লেষণ এবং সাশ্রয়ী ফার্মেসির তালিকা তৈরি হয়।
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০১</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">ছবি আপলোড ও লক্ষণ</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                প্রেসক্রিপশনের ছবি আপলোড করুন বা নমুনা বেছে নিয়ে ২–৩টি সাধারণ লক্ষণ নির্বাচন করুন।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded border-[1.5px] border-[#0A0A0A] text-[#0A0A0A]">ধাপ ০২</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">OCR ও BMDC যাচাই</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                ওষুধের তালিকা কাঠামোবদ্ধভাবে আলাদা করে চিকিৎসকের BMDC নিবন্ধন ও প্রোটোকল সামঞ্জস্য দেখা হয়।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded border-[1.5px] border-[#0A0A0A] text-[#0A0A0A]">ধাপ ০৩</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">অডিট অ্যালার্ট ও জেনেরিক</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                বাড়তি ওষুধ বা দ্বৈত ডোজ থাকলে সেকেন্ড-অপিনিয়ন সতর্কবার্তা ও কম দামের জেনেরিক বিকল্প দেখানো হয়।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০৪</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">প্রতি পিস দাম তুলনা</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                Arogga, MedEasy ও Chaldal Pharmacy-র প্রতি পিস মূল্য তুলনা করে অনুমোদিত ফার্মেসিতে যান।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+

@@ -1,0 +1,259 @@
+    <!-- -------------------------------------------------------------------
+         ভিউ ২: প্রেসক্রিপশন যাচাই ("যাচাই")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - আপলোড বক্স + লক্ষণ চিপস + "প্রেসক্রিপশন বিশ্লেষণ করুন" বাটনের ঠিক উপরে ৩টি নমুনা কার্ড
+         - নমুনায় ক্লিক করলে মাল্টি-স্টেপ লোডিং শেষে পূর্ণাঙ্গ অডিট রিপোর্ট দৃশ্যমান
+    -------------------------------------------------------------------- -->
+    <section id="view-verify" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">PRESCRIPTION AUDIT</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">প্রেসক্রিপশন যাচাই ও অডিট রিপোর্ট</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6]">
+
+          <!-- ১. ছবি আপলোড বক্স (ফাইল সিলেক্ট + ড্র্যাগ অ্যান্ড ড্রপ) -->
+          <div class="mb-6">
+            <label for="prescription-file-input" class="block font-extrabold text-sm sm:text-base text-[#0A0A0A] mb-2">
+              ১. প্রেসক্রিপশনের ছবি আপলোড করুন
+            </label>
+            <div
+              id="dropzone-area"
+              onclick="document.getElementById('prescription-file-input').click()"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)"
+              class="cursor-pointer rounded-xl border-[1.5px] border-dashed border-[#0A0A0A] bg-white p-5 sm:p-6 text-center hover:bg-[#FAFAFA] transition-colors"
+            >
+              <input
+                type="file"
+                id="prescription-file-input"
+                accept="image/*"
+                class="hidden"
+                onchange="handleFileChange(event)"
+              />
+              <div class="w-10 h-10 rounded-full border-[1.5px] border-[#0A0A0A] mx-auto flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5 text-[#0A0A0A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <p class="font-bold text-xs sm:text-base text-[#0A0A0A]">ছবি বেছে নিতে ক্লিক করুন অথবা এখানে ড্র্যাগ করে ছাড়ুন</p>
+              <p class="text-xs text-[#4A4A4A] mt-1">JPG, PNG বা WEBP সমর্থিত • রোগীর ব্যক্তিগত তথ্য (PII) স্বয়ংক্রিয়ভাবে গোপন রাখা হয়</p>
+            </div>
+
+            <!-- আপলোডকৃত ছবির প্রিভিউ -->
+            <div id="upload-preview-card" class="hidden mt-4 p-4 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img
+                  id="upload-preview-img"
+                  src=""
+                  alt="আপলোডকৃত প্রেসক্রিপশন প্রিভিউ"
+                  class="w-16 h-16 rounded-lg object-cover border border-[#0A0A0A] shrink-0"
+                />
+                <div class="min-w-0">
+                  <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">UPLOADED PREVIEW</span>
+                  <p id="upload-preview-filename" class="font-bold text-sm text-[#0A0A0A] mt-1 truncate"></p>
+                  <p class="text-xs text-[#4A4A4A]">বিশ্লেষণের জন্য প্রস্তুত</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="clearUploadedPrescription()"
+                class="px-3 py-1.5 rounded-lg border border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0"
+              >
+                ছবি মুছুন
+              </button>
+            </div>
+          </div>
+
+          <!-- ২. সহজ লক্ষণ নির্বাচন চিপস -->
+          <div class="mb-6">
+            <span class="block font-extrabold text-sm sm:text-base text-[#0A0A0A] mb-2">
+              ২. লক্ষণ নির্বাচন করুন (ঐচ্ছিক)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <button
+                type="button"
+                data-symptom="জ্বর ও শরীর ব্যথা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>জ্বর ও শরীর ব্যথা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="গ্যাস্ট্রিক ও অ্যাসিডিটি"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>গ্যাস্ট্রিক ও অ্যাসিডিটি</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="সর্দি, কাশি ও গলা ব্যথা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>সর্দি, কাশি ও গলা ব্যথা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="মাথা ব্যথা ও দুর্বলতা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>মাথা ব্যথা ও দুর্বলতা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ৩. ৩টি নমুনা প্রেসক্রিপশন কার্ড ("প্রেসক্রিপশন বিশ্লেষণ করুন" বাটনের ঠিক উপরে) -->
+          <div class="mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+              <h2 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                ৩. নমুনা প্রেসক্রিপশন (যেকোনোটিতে ক্লিক করলে লোডিং শেষে পূর্ণাঙ্গ অডিট রিপোর্ট আসবে)
+              </h2>
+              <span class="font-mono-code text-xs font-bold text-[#4A4A4A]">3 SAMPLES</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- নমুনা ১ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample1')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
+                      নমুনা ০১ • BMDC যাচাইকৃত
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">Reg: A-48219</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">সাধারণ জ্বর ও গ্যাস্ট্রিক</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    বৈধ BMDC চিকিৎসকের প্রেসক্রিপশন; তবে প্যারাসিটামলের পাশাপাশি বাড়তি কম্বিনেশন ট্যাবলেট ও জেনেরিক সাশ্রয়ের তথ্য রয়েছে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+
+              <!-- নমুনা ২ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample2')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded border border-current">
+                      নমুনা ০২ • অ্যান্টিবায়োটিক সতর্কতা
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">Reg: A-61904</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">একাধিক অ্যান্টিবায়োটিক ও অতিরিক্ত ওষুধ সতর্কতা</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    সাধারণ সর্দি-কাশিতে একাধিক অ্যান্টিবায়োটিক ও অতিরিক্ত ওষুধ থাকায় সেকেন্ড-অপিনিয়ন সতর্কবার্তা ও জেনেরিক বিকল্প দেখাবে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+
+              <!-- নমুনা ৩ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample3')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
+                      নমুনা ০৩ • রেজিস্ট্রেশন সতর্কতা
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">BMDC: MISSING</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">অযাচাইকৃত রেজিস্ট্রেশন নম্বর সতর্কতা</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    প্রেসক্রিপশনে BMDC রেজিস্ট্রেশন নম্বর যাচাই করা যায়নি; নিরাপদ যাচাই ও সেকেন্ড-অপিনিয়ন নির্দেশিকা দেখাবে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- ৪. মূল বিশ্লেষণ বাটন -->
+          <button
+            type="button"
+            onclick="startAuditFromForm()"
+            class="w-full py-3.5 px-6 rounded-xl bg-[#0A0A0A] text-white font-extrabold text-sm sm:text-base hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span>প্রেসক্রিপশন বিশ্লেষণ করুন</span>
+          </button>
+
+          <p id="verify-helper-msg" class="mt-2.5 text-xs text-[#4A4A4A] text-center"></p>
+        </div>
+
+        <!-- মাল্টি-স্টেপ লোডিং অ্যানিমেশন -->
+        <div id="audit-loading-panel" class="hidden mt-8 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white view-enter">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-extrabold text-sm sm:text-lg text-[#0A0A0A]">প্রেসক্রিপশন বিশ্লেষণ চলছে...</span>
+            <span id="audit-loading-pct" class="font-mono-code text-xs sm:text-sm font-bold text-[#0A0A0A]">0%</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-[#EDEDED] border border-[#0A0A0A] overflow-hidden mb-5">
+            <div id="audit-loading-bar" class="h-full bg-[#0A0A0A] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div id="load-step-1" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">১. OCR ও ডেটাবেজ ম্যাচিং (ওষুধ ও লক্ষণ আলাদা করা হচ্ছে)</span>
+              <span id="load-badge-1" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+            <div id="load-step-2" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">২. BMDC ও মেডিকেল প্রোটোকল যাচাই করা হচ্ছে</span>
+              <span id="load-badge-2" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+            <div id="load-step-3" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">৩. মাল্টি-ফার্মেসি ইউনিট মূল্য তুলনা ও জেনেরিক যাচাই</span>
+              <span id="load-badge-3" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- পূর্ণাঙ্গ প্রেসক্রিপশন অডিট রিপোর্ট -->
+        <div id="audit-report-panel" class="hidden mt-8 space-y-6 view-enter"></div>
+
+      </div>
+    </section>
+

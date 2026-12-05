@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/polish.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="bg-white text-[#0A0A0A] min-h-screen flex flex-col overflow-x-hidden selection:bg-[#0A0A0A] selection:text-white">
+
+  <!-- =====================================================================
+       টপ হেডার: বামে AetherMed | অ্যাথারমেড, ডানে আপলোড বাটন, এবং এক সারিতে
+       পাশাপাশি ৪টি লিংক ("হোম", "যাচাই", "দাম তুলনা", "বিজ্ঞাপন")
+  ====================================================================== -->
+  <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-[1.5px] border-[#0A0A0A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- প্রথম সারি: ব্র্যান্ড ও আপলোড বাটন -->
+      <div class="h-14 sm:h-16 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="switchView('home')"
+          class="flex items-center gap-2 text-left shrink-0 whitespace-nowrap group"
+        >
+          <span class="w-8 h-8 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center group-hover:bg-neutral-800 transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </span>
+          <span class="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span class="font-mono-code font-bold text-sm sm:text-lg tracking-tight text-[#0A0A0A]">AetherMed</span>
+            <span class="text-[#A3A3A3]">|</span>
+            <span class="font-extrabold text-sm sm:text-lg text-[#0A0A0A]">অ্যাথারমেড</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchView('verify')"
+          class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors shrink-0 whitespace-nowrap"
+        >
+          প্রেসক্রিপশন আপলোড করুন
+        </button>
+      </div>
+    </div>
+    <!-- নেভিগেশন ড্রয়ার (হোম/যাচাই/দাম তুলনা/বিজ্ঞাপন): মাউস হেডারে গেলে নামে; টাচ ডিভাইসে আগের মতো সবসময় দৃশ্যমান -->
+    <div class="nav-drawer bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- দ্বিতীয় সারি: নন-র‍্যাপিং এক লাইনে পাশাপাশি ৪টি লিংক -->
+        <nav aria-label="প্রধান নেভিগেশন" class="border-t border-[#E5E5E5] h-10 flex items-center justify-between sm:justify-start gap-2 sm:gap-7">
+          <button
+            type="button"
+            data-nav="home"
+            onclick="switchView('home')"
+            class="nav-link h-full px-1.5 text-xs sm:text-sm font-bold border-b-[2px] border-[#0A0A0A] text-[#0A0A0A] whitespace-nowrap shrink-0 flex items-center transition-colors"
+          >
+            হোম
+          </button>
+          <button
+            type="button"
+            data-nav="verify"
+            onclick="switchView('verify')"
+            class="nav-link h-full px-1.5 text-xs sm:text-sm font-bold border-b-[2px] border-transparent text-[#4A4A4A] hover:text-[#0A0A0A] whitespace-nowrap shrink-0 flex items-center transition-colors"
+          >
+            যাচাই
+          </button>
+          <button
+            type="button"
+            data-nav="compare"
+            onclick="switchView('compare')"
+            class="nav-link h-full px-1.5 text-xs sm:text-sm font-bold border-b-[2px] border-transparent text-[#4A4A4A] hover:text-[#0A0A0A] whitespace-nowrap shrink-0 flex items-center transition-colors"
+          >
+            দাম তুলনা
+          </button>
+          <button
+            type="button"
+            data-nav="ads"
+            onclick="switchView('ads')"
+            class="nav-link h-full px-1.5 text-xs sm:text-sm font-bold border-b-[2px] border-transparent text-[#4A4A4A] hover:text-[#0A0A0A] whitespace-nowrap shrink-0 flex items-center transition-colors"
+          >
+            বিজ্ঞাপন
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <!-- =====================================================================
+       মূল কন্টেন্ট ভিউসমূহ
+  ====================================================================== -->
+  <main class="flex-1 w-full">
+
+    <!-- -------------------------------------------------------------------
+         ভিউ ১: হোম ("হোম")
+         - ব্র্যান্ড ব্লক, সংক্ষিপ্ত বিবরণ, ঠিক নিচে অনুভূমিক লাইন ও পাশাপাশি ট্যাব
+         - অন্যান্য ভিউতে এই ব্লকটি নেই
+    -------------------------------------------------------------------- -->
+    <section id="view-home" class="page-view view-enter w-full">
+      <div class="bg-white bg-medical-grid border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- হোম পেজের মূল পরিচিতি ব্লক (টেক্সচার ব্যাকগ্রাউন্ড শুধু এই ব্লকের ভেতরে) -->
+          <div class="w-full hero-intro">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] text-xs font-bold text-[#0A0A0A] mb-3">
+              <span class="w-2 h-2 rounded-full bg-[#0A0A0A]"></span>
+              <span>নিরপেক্ষ প্রেসক্রিপশন অডিট ও স্মার্ট ওষুধের দাম তুলনা</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
+              AetherMed | অ্যাথারমেড
+            </h1>
+
+            <p class="mt-3 text-sm sm:text-lg text-[#4A4A4A] leading-relaxed max-w-4xl">
+              প্রেসক্রিপশনের ছবি আপলোড করে চিকিৎসকের BMDC নিবন্ধন যাচাই করুন, প্রয়োজনীয় ও বাড়তি ওষুধের পার্থক্য বুঝুন, সাশ্রয়ী জেনেরিক বিকল্প দেখুন এবং অনুমোদিত অনলাইন ফার্মেসিগুলোতে প্রতি পিস (Unit Price) ওষুধের দামের তুলনা করুন।
+            </p>
+
+            <!-- বর্ণনার ঠিক নিচে অনুভূমিক বিভাজক লাইন -->
+            <hr class="my-5 sm:my-6 border-t-[1.5px] border-[#0A0A0A]" />
+
+            <!-- লাইনের ঠিক নিচে পাশাপাশি কুইক ট্যাব -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onclick="scrollToHowItWorks()"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors whitespace-nowrap"
+              >
+                কীভাবে কাজ করে
+              </button>
+              <button
+                type="button"
+                onclick="switchView('verify')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                প্রেসক্রিপশন যাচাই
+              </button>
+              <button
+                type="button"
+                onclick="switchView('compare')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                ওষুধের দাম তুলনা
+              </button>
+              <button
+                type="button"
+                onclick="switchView('ads')"
+                class="px-3.5 sm:px-4 py-2 rounded-lg bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#0A0A0A] hover:text-white transition-colors whitespace-nowrap"
+              >
+                স্বাস্থ্যসেবা বিজ্ঞাপন
+              </button>
+            </div>
+          </div>
+
+          <!-- হিরো মূল কার্ড ও হাইলাইট প্যানেল -->
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+              <div>
+                <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">
+                  ZERO-INVENTORY NEUTRAL AUDIT
+                </span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#0A0A0A] mt-1.5 leading-snug">
+                  অপ্রয়োজনীয় ওষুধ ও বাড়তি খরচ থেকে সুরক্ষিত থাকুন
+                </h2>
+                <p class="mt-3 text-xs sm:text-base text-[#4A4A4A] leading-relaxed">
+                  AetherMed সরাসরি কোনো ওষুধ বিক্রি করে না। ফলে প্রেসক্রিপশন অডিটে কোনো ব্র্যান্ড বা ফার্মেসির পক্ষপাতিত্ব থাকে না—আপনি পান BMDC যাচাই, জেনেরিক বিকল্পের তথ্য এবং প্রতি পিস (Per Unit) দামের নির্ভুল তুলনা।
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-[#E5E5E5] flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onclick="switchView('verify')"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors text-center"
+                >
+                  প্রেসক্রিপশন যাচাই শুরু করুন →
+                </button>
+                <button
+                  type="button"
+                  onclick="switchView('compare')"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A] font-bold text-xs sm:text-sm hover:bg-[#F6F6F6] transition-colors text-center"
+                >
+                  প্রতি পিস দাম তুলনা দেখুন
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-[#D4D4D4]">
+                <span class="font-bold text-xs sm:text-sm text-[#0A0A0A]">মূল সুবিধাসমূহ</span>
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-[#0A0A0A] text-white">FREE & UNLIMITED</span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">১. BMDC ডাক্তার নিবন্ধন যাচাই</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">প্রেসক্রিপশনের চিকিৎসক নিবন্ধিত কি না এবং লক্ষণের সাথে ওষুধ সামঞ্জস্যপূর্ণ কি না তা যাচাই।</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">২. সেকেন্ড-অপিনিয়ন অ্যালার্ট ও জেনেরিক বিকল্প</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">অতিরিক্ত অ্যান্টিবায়োটিক বা একই কাজের বাড়তি ওষুধ চিহ্নিত করে সাশ্রয়ী জেনেরিক বিকল্প দেখানো।</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-[#0A0A0A]">
+                <p class="font-bold text-xs sm:text-sm text-[#0A0A0A]">৩. প্যাক-নরমালাইজড প্রতি পিস মূল্য</p>
+                <p class="text-xs text-[#4A4A4A] mt-0.5">পাতা, বক্স বা পিসের ভিন্নতা দূর করে প্রতিটি ওষুধের প্রকৃত প্রতি পিস (Unit Price) তুলনা।</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- কীভাবে কাজ করে (৪টি ধাপ) -->
+      <div id="how-it-works-section" class="bg-[#F6F6F6] border-b-[1.5px] border-[#0A0A0A] py-10 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-8">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">HOW IT WORKS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] mt-1">কীভাবে কাজ করে</h2>
+            <p class="text-xs sm:text-base text-[#4A4A4A] mt-1">
+              মাত্র চারটি সহজ ধাপে আপনার প্রেসক্রিপশন বিশ্লেষণ এবং সাশ্রয়ী ফার্মেসির তালিকা তৈরি হয়।
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০১</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">ছবি আপলোড ও লক্ষণ</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                প্রেসক্রিপশনের ছবি আপলোড করুন বা নমুনা বেছে নিয়ে ২–৩টি সাধারণ লক্ষণ নির্বাচন করুন।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০২</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">OCR ও BMDC যাচাই</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                ওষুধের তালিকা কাঠামোবদ্ধভাবে আলাদা করে চিকিৎসকের BMDC নিবন্ধন ও প্রোটোকল সামঞ্জস্য দেখা হয়।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০৩</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">অডিট অ্যালার্ট ও জেনেরিক</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                বাড়তি ওষুধ বা দ্বৈত ডোজ থাকলে সেকেন্ড-অপিনিয়ন সতর্কবার্তা ও কম দামের জেনেরিক বিকল্প দেখানো হয়।
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-[1.5px] border-[#0A0A0A]">
+              <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded bg-[#0A0A0A] text-white">ধাপ ০৪</span>
+              <h3 class="font-extrabold text-base sm:text-lg text-[#0A0A0A] mt-4">প্রতি পিস দাম তুলনা</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                Arogga, MedEasy ও Chaldal Pharmacy-র প্রতি পিস মূল্য তুলনা করে অনুমোদিত ফার্মেসিতে যান।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- -------------------------------------------------------------------
+         ভিউ ২: প্রেসক্রিপশন যাচাই ("যাচাই")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - আপলোড বক্স + লক্ষণ চিপস + "প্রেসক্রিপশন বিশ্লেষণ করুন" বাটনের ঠিক উপরে ৩টি নমুনা কার্ড
+         - নমুনায় ক্লিক করলে মাল্টি-স্টেপ লোডিং শেষে পূর্ণাঙ্গ অডিট রিপোর্ট দৃশ্যমান
+    -------------------------------------------------------------------- -->
+    <section id="view-verify" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">PRESCRIPTION AUDIT</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">প্রেসক্রিপশন যাচাই ও অডিট রিপোর্ট</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6]">
+
+          <!-- ১. ছবি আপলোড বক্স (ফাইল সিলেক্ট + ড্র্যাগ অ্যান্ড ড্রপ) -->
+          <div class="mb-6">
+            <label for="prescription-file-input" class="block font-extrabold text-sm sm:text-base text-[#0A0A0A] mb-2">
+              ১. প্রেসক্রিপশনের ছবি আপলোড করুন
+            </label>
+            <div
+              id="dropzone-area"
+              onclick="document.getElementById('prescription-file-input').click()"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)"
+              class="cursor-pointer rounded-xl border-[1.5px] border-dashed border-[#0A0A0A] bg-white p-5 sm:p-6 text-center hover:bg-[#FAFAFA] transition-colors"
+            >
+              <input
+                type="file"
+                id="prescription-file-input"
+                accept="image/*"
+                class="hidden"
+                onchange="handleFileChange(event)"
+              />
+              <div class="w-10 h-10 rounded-full border-[1.5px] border-[#0A0A0A] mx-auto flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5 text-[#0A0A0A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <p class="font-bold text-xs sm:text-base text-[#0A0A0A]">ছবি বেছে নিতে ক্লিক করুন অথবা এখানে ড্র্যাগ করে ছাড়ুন</p>
+              <p class="text-xs text-[#4A4A4A] mt-1">JPG, PNG বা WEBP সমর্থিত • রোগীর ব্যক্তিগত তথ্য (PII) স্বয়ংক্রিয়ভাবে গোপন রাখা হয়</p>
+            </div>
+
+            <!-- আপলোডকৃত ছবির প্রিভিউ -->
+            <div id="upload-preview-card" class="hidden mt-4 p-4 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img
+                  id="upload-preview-img"
+                  src=""
+                  alt="আপলোডকৃত প্রেসক্রিপশন প্রিভিউ"
+                  class="w-16 h-16 rounded-lg object-cover border border-[#0A0A0A] shrink-0"
+                />
+                <div class="min-w-0">
+                  <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">UPLOADED PREVIEW</span>
+                  <p id="upload-preview-filename" class="font-bold text-sm text-[#0A0A0A] mt-1 truncate"></p>
+                  <p class="text-xs text-[#4A4A4A]">বিশ্লেষণের জন্য প্রস্তুত</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="clearUploadedPrescription()"
+                class="px-3 py-1.5 rounded-lg border border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0"
+              >
+                ছবি মুছুন
+              </button>
+            </div>
+          </div>
+
+          <!-- ২. সহজ লক্ষণ নির্বাচন চিপস -->
+          <div class="mb-6">
+            <span class="block font-extrabold text-sm sm:text-base text-[#0A0A0A] mb-2">
+              ২. লক্ষণ নির্বাচন করুন (ঐচ্ছিক)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <button
+                type="button"
+                data-symptom="জ্বর ও শরীর ব্যথা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>জ্বর ও শরীর ব্যথা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="গ্যাস্ট্রিক ও অ্যাসিডিটি"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>গ্যাস্ট্রিক ও অ্যাসিডিটি</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="সর্দি, কাশি ও গলা ব্যথা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>সর্দি, কাশি ও গলা ব্যথা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+
+              <button
+                type="button"
+                data-symptom="মাথা ব্যথা ও দুর্বলতা"
+                onclick="toggleSymptomChip(this)"
+                class="symptom-chip w-full px-3.5 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold text-left flex items-center justify-between transition-colors"
+              >
+                <span>মাথা ব্যথা ও দুর্বলতা</span>
+                <span class="chip-mark font-mono-code text-xs">+</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ৩. ৩টি নমুনা প্রেসক্রিপশন কার্ড ("প্রেসক্রিপশন বিশ্লেষণ করুন" বাটনের ঠিক উপরে) -->
+          <div class="mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+              <h2 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                ৩. নমুনা প্রেসক্রিপশন (যেকোনোটিতে ক্লিক করলে লোডিং শেষে পূর্ণাঙ্গ অডিট রিপোর্ট আসবে)
+              </h2>
+              <span class="font-mono-code text-xs font-bold text-[#4A4A4A]">3 SAMPLES</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- নমুনা ১ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample1')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
+                      নমুনা ০১ • BMDC যাচাইকৃত
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">Reg: A-48219</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">সাধারণ জ্বর ও গ্যাস্ট্রিক</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    বৈধ BMDC চিকিৎসকের প্রেসক্রিপশন; তবে প্যারাসিটামলের পাশাপাশি বাড়তি কম্বিনেশন ট্যাবলেট ও জেনেরিক সাশ্রয়ের তথ্য রয়েছে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+
+              <!-- নমুনা ২ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample2')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded border border-current">
+                      নমুনা ০২ • অ্যান্টিবায়োটিক সতর্কতা
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">Reg: A-61904</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">একাধিক অ্যান্টিবায়োটিক ও অতিরিক্ত ওষুধ সতর্কতা</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    সাধারণ সর্দি-কাশিতে একাধিক অ্যান্টিবায়োটিক ও অতিরিক্ত ওষুধ থাকায় সেকেন্ড-অপিনিয়ন সতর্কবার্তা ও জেনেরিক বিকল্প দেখাবে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+
+              <!-- নমুনা ৩ -->
+              <button
+                type="button"
+                onclick="runSampleAudit('sample3')"
+                class="text-left p-4 sm:p-5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white hover:bg-[#0A0A0A] hover:text-white transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
+                      নমুনা ০৩ • রেজিস্ট্রেশন সতর্কতা
+                    </span>
+                    <span class="font-mono-code text-xs opacity-80">BMDC: MISSING</span>
+                  </div>
+                  <h3 class="font-extrabold text-sm sm:text-base">অযাচাইকৃত রেজিস্ট্রেশন নম্বর সতর্কতা</h3>
+                  <p class="text-xs opacity-80 mt-1 leading-relaxed">
+                    প্রেসক্রিপশনে BMDC রেজিস্ট্রেশন নম্বর যাচাই করা যায়নি; নিরাপদ যাচাই ও সেকেন্ড-অপিনিয়ন নির্দেশিকা দেখাবে।
+                  </p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-current/20 flex items-center justify-between text-xs font-bold">
+                  <span>লোড ও অডিট রিপোর্ট দেখুন</span>
+                  <span>→</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- ৪. মূল বিশ্লেষণ বাটন -->
+          <button
+            type="button"
+            onclick="startAuditFromForm()"
+            class="w-full py-3.5 px-6 rounded-xl bg-[#0A0A0A] text-white font-extrabold text-sm sm:text-base hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span>প্রেসক্রিপশন বিশ্লেষণ করুন</span>
+          </button>
+
+          <p id="verify-helper-msg" class="mt-2.5 text-xs text-[#4A4A4A] text-center"></p>
+        </div>
+
+        <!-- মাল্টি-স্টেপ লোডিং অ্যানিমেশন -->
+        <div id="audit-loading-panel" class="hidden mt-8 p-5 sm:p-8 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white view-enter">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-extrabold text-sm sm:text-lg text-[#0A0A0A]">প্রেসক্রিপশন বিশ্লেষণ চলছে...</span>
+            <span id="audit-loading-pct" class="font-mono-code text-xs sm:text-sm font-bold text-[#0A0A0A]">0%</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-[#EDEDED] border border-[#0A0A0A] overflow-hidden mb-5">
+            <div id="audit-loading-bar" class="h-full bg-[#0A0A0A] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div id="load-step-1" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">১. OCR ও ডেটাবেজ ম্যাচিং (ওষুধ ও লক্ষণ আলাদা করা হচ্ছে)</span>
+              <span id="load-badge-1" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+            <div id="load-step-2" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">২. BMDC ও মেডিকেল প্রোটোকল যাচাই করা হচ্ছে</span>
+              <span id="load-badge-2" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+            <div id="load-step-3" class="p-3 rounded-lg border border-[#D4D4D4] bg-white flex items-center justify-between gap-2">
+              <span class="font-bold text-[#4A4A4A]">৩. মাল্টি-ফার্মেসি ইউনিট মূল্য তুলনা ও জেনেরিক যাচাই</span>
+              <span id="load-badge-3" class="font-mono-code text-xs font-bold shrink-0">অপেক্ষমাণ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- পূর্ণাঙ্গ প্রেসক্রিপশন অডিট রিপোর্ট -->
+        <div id="audit-report-panel" class="hidden mt-8 space-y-6 view-enter"></div>
+
+      </div>
+    </section>
+    <!-- -------------------------------------------------------------------
+         ভিউ ৩: ওষুধের দাম তুলনা ("দাম তুলনা")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - সার্চ ও ফিল্টারসহ প্রতি পিস (Unit Price) বনাম পাতা/বক্স তুলনা
+    -------------------------------------------------------------------- -->
+    <section id="view-compare" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">UNIT PRICE NORMALIZATION</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">ওষুধের দাম তুলনা (প্রতি পিস)</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-base text-[#4A4A4A] mb-6 max-w-4xl leading-relaxed">
+          বিভিন্ন ফার্মেসিতে একই ওষুধের পাতা (Strip), বক্স (Box) বা পিসের (Unit) দাম আলাদাভাবে লেখা থাকতে পারে। নির্ভুল তুলনার জন্য এখানে সব মূল্যকে <strong>প্রতি পিস (Per Unit)</strong> হিসেবে দেখানো হয়েছে। আমরা নিজেরা কোনো ওষুধ বিক্রি করি না।
+        </p>
+
+        <!-- সার্চ ও ক্যাটাগরি ফিল্টার -->
+        <div class="p-4 sm:p-5 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="w-full md:w-96">
+            <label for="compare-search-input" class="sr-only">ওষুধ বা জেনেরিক নাম খুঁজুন</label>
+            <input
+              type="text"
+              id="compare-search-input"
+              oninput="renderComparisonCatalog()"
+              placeholder="ওষুধের ব্র্যান্ড বা জেনেরিক নাম দিয়ে খুঁজুন..."
+              class="w-full px-4 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-sm font-medium text-[#0A0A0A] focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-filter="ALL"
+              onclick="setCatalogFilter('ALL')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-[#0A0A0A] text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              সব ওষুধ
+            </button>
+            <button
+              type="button"
+              data-filter="FEVER_PAIN"
+              onclick="setCatalogFilter('FEVER_PAIN')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              জ্বর ও ব্যথা
+            </button>
+            <button
+              type="button"
+              data-filter="GASTRIC_ALLERGY"
+              onclick="setCatalogFilter('GASTRIC_ALLERGY')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              গ্যাস্ট্রিক ও অ্যালার্জি
+            </button>
+            <button
+              type="button"
+              data-filter="ANTIBIOTIC"
+              onclick="setCatalogFilter('ANTIBIOTIC')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              অ্যান্টিবায়োটিক
+            </button>
+          </div>
+        </div>
+
+        <!-- তুলনা ক্যাটালগ তালিকা -->
+        <div id="comparison-catalog-container" class="space-y-5"></div>
+
+      </div>
+    </section>
+    <!-- -------------------------------------------------------------------
+         ভিউ ৪: স্বাস্থ্যসেবা বিজ্ঞাপন ("বিজ্ঞাপন")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - অডিট ফলাফল থেকে সম্পূর্ণ আলাদা অনুমোদিত বিজ্ঞাপন
+    -------------------------------------------------------------------- -->
+    <section id="view-ads" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">VERIFIED HEALTHCARE ADS</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] mb-8">
+          <p class="text-xs sm:text-sm font-bold text-[#0A0A0A]">
+            স্বচ্ছতা ও নিরপেক্ষতা ঘোষণা: এই বিজ্ঞাপন সেকশনটি AI প্রেসক্রিপশন অডিট ইঞ্জিন বা ওষুধের মূল্য তুলনা থেকে সম্পূর্ণ আলাদা। কোনো বিজ্ঞাপনদাতা প্রেসক্রিপশন যাচাইয়ের সতর্কতা বা জেনেরিক সুপারিশকে প্রভাবিত করে না।
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#0A0A0A] text-white">বিজ্ঞাপন • ডায়াগনস্টিক সেন্টার</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                CBC, ডেঙ্গু/জ্বর প্যানেল, রক্তের সুগার ও লিপিড প্রোফাইল পরীক্ষা। হোম স্যাম্পল কালেকশন সুবিধা ও ডিজিটাল রিপোর্ট ডেলিভারি।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">CODE: AETHER15</span>
+              <button
+                type="button"
+                onclick="openAdDetails('ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব', 'রক্ত ও প্যাথলজি পরীক্ষায় ১৫% ছাড় এবং হোম স্যাম্পল কালেকশন সুবিধা (প্রোমো কোড: AETHER15)।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded border border-[#0A0A0A] text-[#0A0A0A]">বিজ্ঞাপন • হেলথ চেকআপ প্যাকেজ</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">প্রিভেন্টিভ ফ্যামিলি হেলথ চেকআপ</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                পরিবারের সদস্যদের জন্য নিয়মিত ব্লাড প্রেসার, ডায়াবেটিস, কিডনি ও ফুসফুসের প্রাথমিক স্ক্রিনিং প্যাকেজ এবং চিকিৎসক পরামর্শ।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">FAMILY PACKAGE</span>
+              <button
+                type="button"
+                onclick="openAdDetails('প্রিভেন্টিভ ফ্যামিলি হেলথ চেকআপ', 'পরিবারের ২ থেকে ৪ জন সদস্যের জন্য সমন্বিত স্বাস্থ্য পরীক্ষা ও রিপোর্ট রিভিউ প্যাকেজ।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#0A0A0A] text-white">বিজ্ঞাপন • হাসপাতাল ও কেয়ার</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">মেট্রোপলিটন জেনারেল কেয়ার ইউনিট</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                ২৪/৭ জরুরি পর্যবেক্ষণ, মেডিসিন বিশেষজ্ঞ আউটডোর কনসালটেশন এবং বয়স্ক রোগীদের জন্য নিয়মিত ফলো-আপ হেলথ সাপোর্ট।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">24/7 CARE DESK</span>
+              <button
+                type="button"
+                onclick="openAdDetails('মেট্রোপলিটন জেনারেল কেয়ার ইউনিট', 'আউটডোর কনসালটেশন বুকিং ও জরুরি স্বাস্থ্য পর্যবেক্ষণ তথ্য ডেস্ক।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       নিচের অংশে অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন (অডিট ফলাফল থেকে আলাদা),
+       মেডিকেল ডিসক্লেইমার ও ফুটার
+  ====================================================================== -->
+  <section aria-label="অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন" class="w-full bg-[#F6F6F6] border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">AD</span>
+          <span class="font-extrabold text-sm sm:text-base text-[#0A0A0A] ml-1.5">অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন</span>
+        </div>
+        <span class="text-xs text-[#4A4A4A]">
+          বিজ্ঞাপনগুলো প্রেসক্রিপশন অডিট বা ওষুধের মূল্য তুলনার ফলাফলকে কোনোভাবেই প্রভাবিত করে না।
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono-code text-[10px] font-bold text-[#4A4A4A]">ডায়াগনস্টিক সেন্টার</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">ন্যাশনাল প্যাথলজি ও ডায়াগনস্টিক সেন্টার</h3>
+            <p class="text-xs text-[#4A4A4A] mt-0.5">রক্ত ও প্রস্রাব পরীক্ষার দ্রুত রিপোর্ট এবং বিশেষজ্ঞ পরামর্শ সেবা।</p>
+          </div>
+          <button
+            type="button"
+            onclick="openAdDetails('ন্যাশনাল প্যাথলজি ও ডায়াগনস্টিক সেন্টার', 'নিয়মিত ডায়াগনস্টিক টেস্ট ও ডিজিটাল রিপোর্ট ডেলিভারি অফার।')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0 self-start sm:self-center"
+          >
+            অফার দেখুন
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono-code text-[10px] font-bold text-[#4A4A4A]">হেলথ চেকআপ প্যাকেজ</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">সুরক্ষা বার্ষিক হেলথ চেকআপ প্যাকেজ</h3>
+            <p class="text-xs text-[#4A4A4A] mt-0.5">বিস্তৃত ব্লাড স্ক্রিনিং, ইসিজি ও ফিজিশিয়ান কনসালটেশন প্যাকেজ।</p>
+          </div>
+          <button
+            type="button"
+            onclick="openAdDetails('সুরক্ষা বার্ষিক হেলথ চেকআপ প্যাকেজ', 'ব্যক্তিগত ও ফ্যামিলি হেলথ চেকআপ প্যাকেজের নির্ধারিত সুবিধাসমূহ।')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0 self-start sm:self-center"
+          >
+            অফার দেখুন
+          </button>
+        </div>
+      </div>
+
+      <!-- মেডিকেল ডিসক্লেইমার -->
+      <div role="note" aria-label="মেডিকেল ডিসক্লেইমার" class="disclaimer-box mt-6 flex items-start gap-3 sm:gap-4 p-5 sm:p-7 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A]">
+        <span class="disclaimer-icon shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center" aria-hidden="true">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </span>
+        <div>
+          <p class="font-extrabold text-base sm:text-xl text-[#0A0A0A]">মেডিকেল ডিসক্লেইমার</p>
+          <p class="mt-1.5 text-sm sm:text-lg font-bold text-[#0A0A0A] leading-relaxed">AetherMed একটি তথ্য ও মূল্য তুলনা সহায়ক প্ল্যাটফর্ম; এটি কোনো রেজিস্টার্ড চিকিৎসকের সরাসরি চিকিৎসা বা প্রেসক্রিপশন পরিবর্তনের বিকল্প নয়। কোনো ওষুধ শুরু, মাত্রা পরিবর্তন বা বন্ধ করার আগে অবশ্যই রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="w-full bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4A4A4A]">
+      <div class="font-bold text-[#0A0A0A]">
+        AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-bold">
+        <button type="button" onclick="switchView('home')" class="hover:text-[#0A0A0A]">হোম</button>
+        <button type="button" onclick="switchView('verify')" class="hover:text-[#0A0A0A]">যাচাই</button>
+        <button type="button" onclick="switchView('compare')" class="hover:text-[#0A0A0A]">দাম তুলনা</button>
+        <button type="button" onclick="switchView('ads')" class="hover:text-[#0A0A0A]">বিজ্ঞাপন</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- বিজ্ঞাপন বিস্তারিত ডায়ালগ (alert/confirm ছাড়া কাস্টম মোডাল) -->
+  <div id="ad-info-modal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border-[1.5px] border-[#0A0A0A] p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+        <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">SPONSORED AD</span>
+        <button type="button" onclick="closeAdDetails()" class="text-sm font-extrabold text-[#0A0A0A] px-2 py-0.5">✕</button>
+      </div>
+      <h3 id="ad-modal-title" class="text-lg font-extrabold text-[#0A0A0A] mt-4"></h3>
+      <p id="ad-modal-body" class="text-sm text-[#4A4A4A] mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          onclick="closeAdDetails()"
+          class="px-4 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs sm:text-sm font-bold hover:bg-neutral-800 transition-colors"
+        >
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- =====================================================================
+       ফ্রন্টএন্ড স্ট্যাটিক ডেটা ও ইন্টারঅ্যাক্টিভ অডিট / মূল্য তুলনা লজিক
+       (কোনো ব্যাকএন্ড, ডেটাবেজ বা লাইভ এক্সটারনাল API কল নেই)
+  ====================================================================== -->
+  <script src="js/data-samples.js"></script>
+  <script src="js/data-catalog.js"></script>
+  <script src="js/state-router.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/audit.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/ads-modal.js"></script>
+  <script src="js/header-autohide.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

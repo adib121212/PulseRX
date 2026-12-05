@@ -1,0 +1,63 @@
+  <!-- =====================================================================
+       নিচের অংশে অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন (অডিট ফলাফল থেকে আলাদা),
+       মেডিকেল ডিসক্লেইমার ও ফুটার
+  ====================================================================== -->
+  <section aria-label="অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন" class="w-full bg-[#F6F6F6] border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">AD</span>
+          <span class="font-extrabold text-sm sm:text-base text-[#0A0A0A] ml-1.5">অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন</span>
+        </div>
+        <span class="text-xs text-[#4A4A4A]">
+          বিজ্ঞাপনগুলো প্রেসক্রিপশন অডিট বা ওষুধের মূল্য তুলনার ফলাফলকে কোনোভাবেই প্রভাবিত করে না।
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono-code text-[10px] font-bold text-[#4A4A4A]">ডায়াগনস্টিক সেন্টার</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">ন্যাশনাল প্যাথলজি ও ডায়াগনস্টিক সেন্টার</h3>
+            <p class="text-xs text-[#4A4A4A] mt-0.5">রক্ত ও প্রস্রাব পরীক্ষার দ্রুত রিপোর্ট এবং বিশেষজ্ঞ পরামর্শ সেবা।</p>
+          </div>
+          <button
+            type="button"
+            onclick="openAdDetails('ন্যাশনাল প্যাথলজি ও ডায়াগনস্টিক সেন্টার', 'নিয়মিত ডায়াগনস্টিক টেস্ট ও ডিজিটাল রিপোর্ট ডেলিভারি অফার।')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0 self-start sm:self-center"
+          >
+            অফার দেখুন
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono-code text-[10px] font-bold text-[#4A4A4A]">হেলথ চেকআপ প্যাকেজ</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0A0A0A]">সুরক্ষা বার্ষিক হেলথ চেকআপ প্যাকেজ</h3>
+            <p class="text-xs text-[#4A4A4A] mt-0.5">বিস্তৃত ব্লাড স্ক্রিনিং, ইসিজি ও ফিজিশিয়ান কনসালটেশন প্যাকেজ।</p>
+          </div>
+          <button
+            type="button"
+            onclick="openAdDetails('সুরক্ষা বার্ষিক হেলথ চেকআপ প্যাকেজ', 'ব্যক্তিগত ও ফ্যামিলি হেলথ চেকআপ প্যাকেজের নির্ধারিত সুবিধাসমূহ।')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] text-xs font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors shrink-0 self-start sm:self-center"
+          >
+            অফার দেখুন
+          </button>
+        </div>
+      </div>
+
+      <!-- মেডিকেল ডিসক্লেইমার -->
+      <div role="note" aria-label="মেডিকেল ডিসক্লেইমার" class="disclaimer-box mt-6 flex items-start gap-3 sm:gap-4 p-5 sm:p-7 rounded-xl bg-white border-[1.5px] border-[#0A0A0A] text-[#0A0A0A]">
+        <span class="disclaimer-icon shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center" aria-hidden="true">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </span>
+        <div>
+          <p class="font-extrabold text-base sm:text-xl text-[#0A0A0A]">মেডিকেল ডিসক্লেইমার</p>
+          <p class="mt-1.5 text-sm sm:text-lg font-bold text-[#0A0A0A] leading-relaxed">AetherMed একটি তথ্য ও মূল্য তুলনা সহায়ক প্ল্যাটফর্ম; এটি কোনো রেজিস্টার্ড চিকিৎসকের সরাসরি চিকিৎসা বা প্রেসক্রিপশন পরিবর্তনের বিকল্প নয়। কোনো ওষুধ শুরু, মাত্রা পরিবর্তন বা বন্ধ করার আগে অবশ্যই রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+

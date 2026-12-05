@@ -1,0 +1,93 @@
+    <!-- -------------------------------------------------------------------
+         ভিউ ৪: স্বাস্থ্যসেবা বিজ্ঞাপন ("বিজ্ঞাপন")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - অডিট ফলাফল থেকে সম্পূর্ণ আলাদা অনুমোদিত বিজ্ঞাপন
+    -------------------------------------------------------------------- -->
+    <section id="view-ads" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">VERIFIED HEALTHCARE ADS</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">অনুমোদিত স্বাস্থ্যসেবা বিজ্ঞাপন</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] mb-8">
+          <p class="text-xs sm:text-sm font-bold text-[#0A0A0A]">
+            স্বচ্ছতা ও নিরপেক্ষতা ঘোষণা: এই বিজ্ঞাপন সেকশনটি AI প্রেসক্রিপশন অডিট ইঞ্জিন বা ওষুধের মূল্য তুলনা থেকে সম্পূর্ণ আলাদা। কোনো বিজ্ঞাপনদাতা প্রেসক্রিপশন যাচাইয়ের সতর্কতা বা জেনেরিক সুপারিশকে প্রভাবিত করে না।
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#0A0A0A] text-white">বিজ্ঞাপন • ডায়াগনস্টিক সেন্টার</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                CBC, ডেঙ্গু/জ্বর প্যানেল, রক্তের সুগার ও লিপিড প্রোফাইল পরীক্ষা। হোম স্যাম্পল কালেকশন সুবিধা ও ডিজিটাল রিপোর্ট ডেলিভারি।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">CODE: AETHER15</span>
+              <button
+                type="button"
+                onclick="openAdDetails('ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব', 'রক্ত ও প্যাথলজি পরীক্ষায় ১৫% ছাড় এবং হোম স্যাম্পল কালেকশন সুবিধা (প্রোমো কোড: AETHER15)।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded border border-[#0A0A0A] text-[#0A0A0A]">বিজ্ঞাপন • হেলথ চেকআপ প্যাকেজ</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">প্রিভেন্টিভ ফ্যামিলি হেলথ চেকআপ</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                পরিবারের সদস্যদের জন্য নিয়মিত ব্লাড প্রেসার, ডায়াবেটিস, কিডনি ও ফুসফুসের প্রাথমিক স্ক্রিনিং প্যাকেজ এবং চিকিৎসক পরামর্শ।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">FAMILY PACKAGE</span>
+              <button
+                type="button"
+                onclick="openAdDetails('প্রিভেন্টিভ ফ্যামিলি হেলথ চেকআপ', 'পরিবারের ২ থেকে ৪ জন সদস্যের জন্য সমন্বিত স্বাস্থ্য পরীক্ষা ও রিপোর্ট রিভিউ প্যাকেজ।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#0A0A0A] text-white">বিজ্ঞাপন • হাসপাতাল ও কেয়ার</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">মেট্রোপলিটন জেনারেল কেয়ার ইউনিট</h2>
+              <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
+                ২৪/৭ জরুরি পর্যবেক্ষণ, মেডিসিন বিশেষজ্ঞ আউটডোর কনসালটেশন এবং বয়স্ক রোগীদের জন্য নিয়মিত ফলো-আপ হেলথ সাপোর্ট।
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code">24/7 CARE DESK</span>
+              <button
+                type="button"
+                onclick="openAdDetails('মেট্রোপলিটন জেনারেল কেয়ার ইউনিট', 'আউটডোর কনসালটেশন বুকিং ও জরুরি স্বাস্থ্য পর্যবেক্ষণ তথ্য ডেস্ক।')"
+                class="underline text-[#0A0A0A]"
+              >
+                বিস্তারিত দেখুন
+              </button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+

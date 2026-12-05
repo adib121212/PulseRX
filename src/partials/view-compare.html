@@ -1,0 +1,81 @@
+    <!-- -------------------------------------------------------------------
+         ভিউ ৩: ওষুধের দাম তুলনা ("দাম তুলনা")
+         - হোম পরিচিতি ব্লক নেই; হোমে ফেরার বাটন আছে
+         - সার্চ ও ফিল্টারসহ প্রতি পিস (Unit Price) বনাম পাতা/বক্স তুলনা
+    -------------------------------------------------------------------- -->
+    <section id="view-compare" class="page-view hidden view-enter w-full bg-white border-b-[1.5px] border-[#0A0A0A] py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#4A4A4A]">UNIT PRICE NORMALIZATION</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] mt-1">ওষুধের দাম তুলনা (প্রতি পিস)</h1>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('home')"
+            class="px-3.5 py-2 rounded-lg border-[1.5px] border-[#0A0A0A] bg-white text-xs sm:text-sm font-bold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors self-start sm:self-center whitespace-nowrap"
+          >
+            ← হোমে ফিরে যান
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-base text-[#4A4A4A] mb-6 max-w-4xl leading-relaxed">
+          বিভিন্ন ফার্মেসিতে একই ওষুধের পাতা (Strip), বক্স (Box) বা পিসের (Unit) দাম আলাদাভাবে লেখা থাকতে পারে। নির্ভুল তুলনার জন্য এখানে সব মূল্যকে <strong>প্রতি পিস (Per Unit)</strong> হিসেবে দেখানো হয়েছে। আমরা নিজেরা কোনো ওষুধ বিক্রি করি না।
+        </p>
+
+        <!-- সার্চ ও ক্যাটাগরি ফিল্টার -->
+        <div class="p-4 sm:p-5 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-[#F6F6F6] mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="w-full md:w-96">
+            <label for="compare-search-input" class="sr-only">ওষুধ বা জেনেরিক নাম খুঁজুন</label>
+            <input
+              type="text"
+              id="compare-search-input"
+              oninput="renderComparisonCatalog()"
+              placeholder="ওষুধের ব্র্যান্ড বা জেনেরিক নাম দিয়ে খুঁজুন..."
+              class="w-full px-4 py-2.5 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-sm font-medium text-[#0A0A0A] focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-filter="ALL"
+              onclick="setCatalogFilter('ALL')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-[#0A0A0A] text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              সব ওষুধ
+            </button>
+            <button
+              type="button"
+              data-filter="FEVER_PAIN"
+              onclick="setCatalogFilter('FEVER_PAIN')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              জ্বর ও ব্যথা
+            </button>
+            <button
+              type="button"
+              data-filter="GASTRIC_ALLERGY"
+              onclick="setCatalogFilter('GASTRIC_ALLERGY')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              গ্যাস্ট্রিক ও অ্যালার্জি
+            </button>
+            <button
+              type="button"
+              data-filter="ANTIBIOTIC"
+              onclick="setCatalogFilter('ANTIBIOTIC')"
+              class="catalog-filter-btn px-3.5 py-2 rounded-xl border-[1.5px] border-[#0A0A0A] bg-white text-[#0A0A0A] text-xs sm:text-sm font-bold hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            >
+              অ্যান্টিবায়োটিক
+            </button>
+          </div>
+        </div>
+
+        <!-- তুলনা ক্যাটালগ তালিকা -->
+        <div id="comparison-catalog-container" class="space-y-5"></div>
+
+      </div>
+    </section>
+

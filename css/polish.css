@@ -1,0 +1,107 @@
+/* =========================================================================
+   polish.css — ভিজ্যুয়াল পরিমার্জন + হেডার অটো-হাইড
+   কনটেন্ট/লজিক বদলায়নি। পুরোটা বাদ দিতে চাইলে index.template.html (বা index.html)
+   থেকে এই ফাইলের <link> লাইনটা মুছে দিন — সাইট আগের চেহারায় ফিরবে।
+   (Tailwind CDN পরে লোড হয়, তাই এখানে html body দিয়ে অগ্রাধিকার বাড়ানো হয়েছে)
+   ========================================================================= */
+
+:root {
+  --shadow-card: 0 1px 2px rgba(14,34,56,.05), 0 10px 28px -16px rgba(14,34,56,.22);
+  --shadow-card-hover: 0 2px 4px rgba(14,34,56,.06), 0 18px 36px -18px rgba(14,34,56,.30);
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---------- টাইপোগ্রাফি (বাংলা অক্ষরের মাত্রা/ফলা কাটা না পড়ার জন্য লাইন-হাইট) ---------- */
+html body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html body h1, html body h2, html body h3 { line-height: 1.32; text-wrap: balance; }
+html body p { text-wrap: pretty; }
+html body .leading-relaxed { line-height: 1.85; }
+html body .font-mono-code.uppercase { letter-spacing: .14em; font-size: 11px; color: #737373; }
+
+/* ---------- হোম পেজের পরিচিতি ব্লক: গ্রিড টেক্সচার + হালকা নীল গ্রেইনি আভা (শুধু এই ব্লকের ভেতরে) ---------- */
+html body .bg-medical-grid { background-image: none; }
+
+html body .hero-intro {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 1.5rem 1.25rem;
+  border: 1.5px solid var(--ink-border, #16365D); border-radius: 1.25rem;
+  background-color: #EEF4FD;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 640px)  { html body .hero-intro { padding: 2.25rem 2.5rem; } }
+@media (min-width: 1024px) { html body .hero-intro { padding: 2.75rem 3.25rem; } }
+
+/* নিচের স্তর: নরম নীল আভা + সূক্ষ্ম দানা (রেফারেন্স: soft-blue-grain.jpg) */
+html body .hero-intro::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .25 0 0 0 0 .45 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(34% 58% at 90% 24%, rgba(46,120,210,.62), transparent 72%),
+    radial-gradient(26% 40% at 72% 6%,  rgba(100,160,240,.50), transparent 70%),
+    radial-gradient(32% 52% at 4% 108%, rgba(70,140,230,.45), transparent 72%),
+    radial-gradient(42% 60% at 46% 62%, rgba(196,218,246,.75), transparent 75%);
+}
+/* উপরের স্তর: আপনার দেওয়া গ্রিড টেক্সচার (assets/images/texture-grid.png), বাম দিকে হালকা */
+html body .hero-intro::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../assets/images/texture-grid.png") 0 0 / 80px 80px repeat;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.85) 50%, #000 100%);
+          mask-image: linear-gradient(100deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.85) 50%, #000 100%);
+}
+
+/* ---------- কার্ড: নরম ছায়া, ধীরলয়ের হোভার ---------- */
+html body .rounded-2xl { box-shadow: var(--shadow-card); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+html body .grid > .rounded-2xl:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+html body .rounded-xl.bg-white.border { transition: box-shadow .2s var(--ease-out), transform .2s var(--ease-out); }
+
+/* ---------- বাটন ও ইনপুট ---------- */
+html body button { transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+html body button:not(:disabled):active { transform: scale(.975); }
+html body button.bg-\[\#0A0A0A\]:not(:disabled):hover { box-shadow: 0 8px 18px -10px rgba(14,34,56,.65); }
+html body :is(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--ink-border, #16365D); outline-offset: 3px; border-radius: 8px; }
+html body :is(input, textarea, select):focus { outline: none; box-shadow: 0 0 0 3px rgba(14,34,56,.14); }
+html body img { image-rendering: auto; }
+
+/* ---------- নীল বাটন: গ্রেডিয়েন্ট + সূক্ষ্ম ডট টেক্সচার (রেফারেন্স: deep-blue-metal.jpg) ---------- */
+html body :is(button, a).bg-\[\#0A0A0A\] {
+  background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.3px), linear-gradient(160deg, #3A86D8 0%, #1F63B0 55%, #174F95 100%);
+  background-size: 4px 4px, auto;
+}
+html body :is(button, a).bg-\[\#0A0A0A\]:hover { background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.3px), linear-gradient(160deg, #4A93E2 0%, #2A70BD 55%, #1D5BA6 100%); }
+
+/* ---------- হেডারের উপরে পাতলা নীল ফিতা ---------- */
+html body #site-header { background-image: linear-gradient(90deg, #1F63B0, #5B9BEF 50%, #1F63B0); background-size: 100% 3px; background-repeat: no-repeat; background-position: top; }
+
+/* ---------- স্ক্রলবার ---------- */
+html { scrollbar-width: thin; scrollbar-color: #9a9a9a transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #b5b5b5; border-radius: 999px; border: 2px solid #fff; }
+::-webkit-scrollbar-thumb:hover { background: #8a8a8a; }
+
+/* ---------- হেডার: উপরের সারি স্থির, নিচের মেনু-সারি মাউস গেলে নামে (শুধু মাউস থাকা ডিভাইসে) ---------- */
+html.autohide body #site-header { position: sticky; top: 0; }   /* লোগো-লেখা + আপলোড বাটন সবসময় স্থির */
+
+html.autohide body #site-header .nav-drawer {
+  position: absolute; left: 0; right: 0; top: 100%;
+  border-bottom: 1.5px solid var(--ink-border, #16365D);
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .28s var(--ease-out), visibility 0s linear .28s;
+  box-shadow: 0 16px 32px -20px rgba(14,34,56,.45);
+}
+html.autohide body #site-header.nav-open .nav-drawer {
+  opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+  transition: opacity .22s ease, transform .28s var(--ease-out), visibility 0s;
+}
+/* মেনু আছে বোঝাতে হেডারের নিচের মাঝখানে ছোট হ্যান্ডেল */
+html.autohide body #site-header::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 56px; height: 5px; margin-left: -28px;
+  background: var(--ink-border, #16365D); border-radius: 0 0 8px 8px; opacity: .8;
+  transition: opacity .2s ease, height .2s ease;
+}
+html.autohide body #site-header:hover::after { height: 7px; }
+html.autohide body #site-header.nav-open::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

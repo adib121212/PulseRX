@@ -1,0 +1,35 @@
+  <footer class="w-full bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4A4A4A]">
+      <div class="font-bold text-[#0A0A0A]">
+        AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-bold">
+        <button type="button" onclick="switchView('home')" class="hover:text-[#0A0A0A]">হোম</button>
+        <button type="button" onclick="switchView('verify')" class="hover:text-[#0A0A0A]">যাচাই</button>
+        <button type="button" onclick="switchView('compare')" class="hover:text-[#0A0A0A]">দাম তুলনা</button>
+        <button type="button" onclick="switchView('ads')" class="hover:text-[#0A0A0A]">বিজ্ঞাপন</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- বিজ্ঞাপন বিস্তারিত ডায়ালগ (alert/confirm ছাড়া কাস্টম মোডাল) -->
+  <div id="ad-info-modal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border-[1.5px] border-[#0A0A0A] p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+        <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white">SPONSORED AD</span>
+        <button type="button" onclick="closeAdDetails()" class="text-sm font-extrabold text-[#0A0A0A] px-2 py-0.5">✕</button>
+      </div>
+      <h3 id="ad-modal-title" class="text-lg font-extrabold text-[#0A0A0A] mt-4"></h3>
+      <p id="ad-modal-body" class="text-sm text-[#4A4A4A] mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          onclick="closeAdDetails()"
+          class="px-4 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs sm:text-sm font-bold hover:bg-neutral-800 transition-colors"
+        >
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
