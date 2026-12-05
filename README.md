@@ -112,7 +112,7 @@ As required by Rulebook Section 7.2:
 **AI tools used**
 
 - **Claude (Anthropic):** used to help write and modify the HTML, CSS and JavaScript of this project. The team gave step-by-step instructions, reviewed the results and asked for changes repeatedly until the final code was reached.
-- **FOR VIDEO CLAUDE WAS USED TO HELP AND MODDIFY THE CONTENT**
+- **FOR VIDEO AND PRESENTATION  CLAUDE WAS USED TO HELP AND MODDIFY THE CONTENT**
 
 **AI-generated assets**
 
