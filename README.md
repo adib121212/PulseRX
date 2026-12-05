@@ -131,7 +131,7 @@ As required by Rulebook Section 7.2:
 - [x] Round 1 contains only a static frontend mockup and documentation (no backend, database or AI code)
 - [x] Open-source license (MIT)
 - [x] AI and outside tools listed in this README
-- [ ] Repository created on or after **November 25, 2026** (confirm in the GitHub settings)
+- [x] Repository created on or after **November 25, 2026** 
 
 ## Team
 
