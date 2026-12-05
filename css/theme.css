@@ -29,3 +29,8 @@ html body #site-header { background-color: rgba(222,235,251,.94); }
 html body #site-header .nav-drawer { background-color: #DEEBFB; }
 html body .disclaimer-box { background-color: #FFFFFF; border-left: 8px solid #1F63B0; }
 html body .disclaimer-icon { background-image: linear-gradient(160deg,#3A86D8,#1F63B0 60%,#174F95); }
+
+/* ---------- PulseRX ব্র্যান্ড ওয়ার্ডমার্ক: "Pulse" নীল, "RX" হলুদ হাইলাইটে ---------- */
+html body .brand-wordmark { font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; display:inline-flex; align-items:center; }
+html body .brand-pulse { color:#1F63B0; }
+html body .brand-rx { color:#0E2238; background:linear-gradient(180deg,#FFE066,#FFC914); padding:0.02em 0.28em 0.04em; margin-left:0.08em; border-radius:0.28em; box-shadow:0 1px 0 rgba(14,34,56,.18); transform:rotate(-2deg); display:inline-block; }

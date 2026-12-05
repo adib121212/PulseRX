@@ -1,17 +1,51 @@
-    function setCatalogFilter(filterKey) {
-      state.catalogFilter = filterKey;
+    // ফিল্টার নির্বাচন: খালি তালিকা = "সব ওষুধ" (ডিফল্ট)। অন্য বাটনে ক্লিক করলে সেটা তালিকায় যোগ হয় (আবার ক্লিকে বাদ),
+    // আর "সব ওষুধ" নির্বাচন থেকে সরে যায়। কিছুই নির্বাচিত না থাকলে আবার "সব ওষুধ" চালু হয়।
+    state.catalogFilters = state.catalogFilters || [];
 
+    const CATALOG_BTN_ACTIVE_CLASSES = ['bg-[#1F63B0]', 'border-[#1F63B0]', 'text-white'];
+    const CATALOG_BTN_INACTIVE_CLASSES = ['bg-white', 'border-[#1F63B0]', 'text-[#1F63B0]', 'hover:bg-[#1F63B0]', 'hover:text-white'];
+    const CATALOG_BTN_ALL_STATE_CLASSES = [
+      'bg-white', 'bg-blue-600', 'bg-[#0A0A0A]', 'bg-[#1F63B0]',
+      'border-blue-600', 'border-[#0A0A0A]', 'border-[#1F63B0]',
+      'text-white', 'text-blue-700', 'text-[#0A0A0A]', 'text-[#1F63B0]',
+      'hover:bg-blue-600', 'hover:bg-blue-700', 'hover:bg-[#0A0A0A]', 'hover:bg-[#1F63B0]', 'hover:text-white'
+    ];
+    // সক্রিয় বাটনের গাঢ় নীল টেক্সচার (হালকা নীল নয়)
+    const CATALOG_BTN_ACTIVE_BG =
+      'radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.3px), linear-gradient(160deg, #1F63B0 0%, #174F95 55%, #0F3A70 100%)';
+
+    function syncCatalogFilterButtons() {
+      const filters = state.catalogFilters;
       document.querySelectorAll('.catalog-filter-btn').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-filter') === filterKey;
-        if (isCurrent) {
-          btn.classList.remove('bg-white', 'text-[#0A0A0A]');
-          btn.classList.add('bg-[#0A0A0A', 'text-white');
-        } else {
-          btn.classList.remove('bg-[#0A0A0A]', 'text-white');
-          btn.classList.add('bg-white', 'text-[#0A0A0A]');
-        }
-      });
+        const key = btn.getAttribute('data-filter');
+        const isCurrent = key === 'ALL' ? filters.length === 0 : filters.includes(key);
 
+        btn.classList.remove(...CATALOG_BTN_ALL_STATE_CLASSES);
+        if (isCurrent) {
+          btn.classList.add(...CATALOG_BTN_ACTIVE_CLASSES);
+          btn.style.backgroundImage = CATALOG_BTN_ACTIVE_BG;
+          btn.style.backgroundSize = '4px 4px, auto';
+        } else {
+          btn.classList.add(...CATALOG_BTN_INACTIVE_CLASSES);
+          btn.style.backgroundImage = 'none';
+        }
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+    }
+
+    function setCatalogFilter(filterKey) {
+      if (filterKey === 'ALL') {
+        state.catalogFilters = [];
+      } else {
+        const idx = state.catalogFilters.indexOf(filterKey);
+        if (idx === -1) {
+          state.catalogFilters.push(filterKey);
+        } else {
+          state.catalogFilters.splice(idx, 1);
+        }
+      }
+
+      syncCatalogFilterButtons();
       renderComparisonCatalog();
     }
 
@@ -21,7 +55,7 @@
       const query = (queryInput ? queryInput.value : '').trim().toLowerCase();
 
       const filtered = PRICE_CATALOG.filter(item => {
-        const matchesFilter = state.catalogFilter === 'ALL' || item.category === state.catalogFilter;
+        const matchesFilter = state.catalogFilters.length === 0 || state.catalogFilters.includes(item.category);
         const matchesQuery =
           !query ||
           item.brand.toLowerCase().includes(query) ||
@@ -100,3 +134,5 @@
       }).join('');
     }
 
+    // পেজ লোডের সময় ডিফল্ট অবস্থা ("সব ওষুধ" নীল) বসানো
+    syncCatalogFilterButtons();

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা</title>
+  <title>PulseRX — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা</title>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +16,10 @@
 </head>
 <body class="bg-white text-[#0A0A0A] min-h-screen flex flex-col overflow-x-hidden selection:bg-[#0A0A0A] selection:text-white">
 
+  <!-- =====================================================================
+       টপ হেডার: বামে PulseRX (লোগো + ব্র্যান্ড নাম), ডানে আপলোড বাটন, এবং এক সারিতে
+       পাশাপাশি ৪টি লিংক ("হোম", "যাচাই", "দাম তুলনা", "বিজ্ঞাপন")
+  ====================================================================== -->
   <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-[1.5px] border-[#0A0A0A]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- প্রথম সারি: ব্র্যান্ড ও আপলোড বাটন -->
@@ -23,23 +29,16 @@
           onclick="switchView('home')"
           class="flex items-center gap-2 text-left shrink-0 whitespace-nowrap group"
         >
-          <span class="w-8 h-8 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center group-hover:bg-neutral-800 transition-colors shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </span>
-          <span class="flex items-baseline gap-1.5 whitespace-nowrap">
-            <span class="font-mono-code font-bold text-sm sm:text-lg tracking-tight text-[#0A0A0A]">AetherMed</span>
-            <span class="text-[#A3A3A3]">|</span>
-            <span class="font-extrabold text-sm sm:text-lg text-[#0A0A0A]">অ্যাথারমেড</span>
-          </span>
+          <img src="assets/logo/logo.png" alt="PulseRX লোগো" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
+          <span class="whitespace-nowrap text-lg sm:text-2xl leading-none"><span class="brand-wordmark"><span class="brand-pulse">Pulse</span><span class="brand-rx">RX</span></span></span>
         </button>
 
         <button
           type="button"
+          
           class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors shrink-0 whitespace-nowrap"
         >
-          CONTACT US 
+          CONTACT US
         </button>
       </div>
     </div>
@@ -86,8 +85,7 @@
   </header>
   <!-- =====================================================================
        মূল কন্টেন্ট ভিউসমূহ
-  ====================================================================== -->
-  <main class="flex-1 w-full">
+  ====================================================================== -->  <main class="flex-1 w-full">
 
     <!-- -------------------------------------------------------------------
          ভিউ ১: হোম ("হোম")
@@ -106,7 +104,7 @@
             </div>
 
             <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
-              AetherMed | অ্যাথারমেড
+              <span class="brand-wordmark"><span class="brand-pulse">Pulse</span><span class="brand-rx">RX</span></span>
             </h1>
 
             <p class="mt-3 text-sm sm:text-lg text-[#4A4A4A] leading-relaxed max-w-4xl">
@@ -160,7 +158,7 @@
                   অপ্রয়োজনীয় ওষুধ ও বাড়তি খরচ থেকে সুরক্ষিত থাকুন
                 </h2>
                 <p class="mt-3 text-xs sm:text-base text-[#4A4A4A] leading-relaxed">
-                  AetherMed সরাসরি কোনো ওষুধ বিক্রি করে না। ফলে প্রেসক্রিপশন অডিটে কোনো ব্র্যান্ড বা ফার্মেসির পক্ষপাতিত্ব থাকে না—আপনি পান BMDC যাচাই, জেনেরিক বিকল্পের তথ্য এবং প্রতি পিস (Per Unit) দামের নির্ভুল তুলনা।
+                  PulseRX সরাসরি কোনো ওষুধ বিক্রি করে না। ফলে প্রেসক্রিপশন অডিটে কোনো ব্র্যান্ড বা ফার্মেসির পক্ষপাতিত্ব থাকে না—আপনি পান BMDC যাচাই, জেনেরিক বিকল্পের তথ্য এবং প্রতি পিস (Per Unit) দামের নির্ভুল তুলনা।
                 </p>
               </div>
 
@@ -448,7 +446,7 @@
               >
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
+                    <span class="ffont-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
                       নমুনা ০৩ • রেজিস্ট্রেশন সতর্কতা
                     </span>
                     <span class="font-mono-code text-xs opacity-80">BMDC: MISSING</span>
@@ -631,10 +629,10 @@
               </p>
             </div>
             <div class="mt-5 pt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold">
-              <span class="font-mono-code">CODE: AETHER15</span>
+              <span class="font-mono-code">CODE: PULSE15</span>
               <button
                 type="button"
-                onclick="openAdDetails('ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব', 'রক্ত ও প্যাথলজি পরীক্ষায় ১৫% ছাড় এবং হোম স্যাম্পল কালেকশন সুবিধা (প্রোমো কোড: AETHER15)।')"
+                onclick="openAdDetails('ঢাকা সেন্ট্রাল ডায়াগনস্টিক ল্যাব', 'রক্ত ও প্যাথলজি পরীক্ষায় ১৫% ছাড় এবং হোম স্যাম্পল কালেকশন সুবিধা (প্রোমো কোড: PULSE15)।')"
                 class="underline text-[#0A0A0A]"
               >
                 বিস্তারিত দেখুন
@@ -744,18 +742,17 @@
         </span>
         <div>
           <p class="font-extrabold text-base sm:text-xl text-[#0A0A0A]">মেডিকেল ডিসক্লেইমার</p>
-          <p class="mt-1.5 text-sm sm:text-lg font-bold text-[#0A0A0A] leading-relaxed">AetherMed একটি তথ্য ও মূল্য তুলনা সহায়ক প্ল্যাটফর্ম; এটি কোনো রেজিস্টার্ড চিকিৎসকের সরাসরি চিকিৎসা বা প্রেসক্রিপশন পরিবর্তনের বিকল্প নয়। কোনো ওষুধ শুরু, মাত্রা পরিবর্তন বা বন্ধ করার আগে অবশ্যই রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</p>
+          <p class="mt-1.5 text-sm sm:text-lg font-bold text-[#0A0A0A] leading-relaxed">PulseRX একটি তথ্য ও মূল্য তুলনা সহায়ক প্ল্যাটফর্ম; এটি কোনো রেজিস্টার্ড চিকিৎসকের সরাসরি চিকিৎসা বা প্রেসক্রিপশন পরিবর্তনের বিকল্প নয়। কোনো ওষুধ শুরু, মাত্রা পরিবর্তন বা বন্ধ করার আগে অবশ্যই রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</p>
         </div>
       </div>
     </div>
   </section>
   <footer class="w-full bg-white py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#4A4A4A]">
-      <div class="font-bold text-[#0A0A0A]">
-        AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা
+      <div class="flex items-center gap-2.5 font-bold text-[#0A0A0A]">
+        <img src="assets/logo/logo.png" alt="PulseRX লোগো" class="h-8 w-auto object-contain shrink-0" />
+        <span><span class="brand-wordmark"><span class="brand-pulse">Pulse</span><span class="brand-rx">RX</span></span> — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা</span>
       </div>
-
-    </div>
   </footer>
 
   <!-- বিজ্ঞাপন বিস্তারিত ডায়ালগ (alert/confirm ছাড়া কাস্টম মোডাল) -->
