@@ -112,11 +112,11 @@ As required by Rulebook Section 7.2:
 **AI tools used**
 
 - **Claude (Anthropic):** used to help write and modify the HTML, CSS and JavaScript of this project. The team gave step-by-step instructions, reviewed the results and asked for changes repeatedly until the final code was reached.
-- **[Add any other AI tool you used, e.g. for images, text, data or audio. Delete this line if none.]**
+- **FOR VIDEO CLAUDE WAS USED TO HELP AND MODDIFY THE CONTENT**
 
 **AI-generated assets**
 
-- **[Logo and images: write here if any were made with AI, and label them. Delete this line if none.]**
+- **LOGO IS GENERATED WITH GEMINI**
 
 **Third-party tools and libraries**
 
