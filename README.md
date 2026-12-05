@@ -1,98 +1,175 @@
-# PulseRX — ওয়েবসাইট (ভাগ করা ভার্সন)
+# PulseRX
 
-ওয়েবসাইটের ডিজাইন, লেখা, কাজ করার নিয়ম **একদম আগের মতোই** আছে। শুধু একটা বড় ফাইলকে ছোট ছোট ফাইলে ভাগ করা হয়েছে।
-**চালাতে:** `index.html` ফাইলটা ব্রাউজারে ডাবল ক্লিক করে খুলুন। ইন্টারনেট লাগবে (Tailwind ও ফন্ট অনলাইন থেকে আসে — আগের ফাইলেও তাই ছিল)।
+**Prescription audit and smart medicine price comparison for Bangladesh.**
 
-## ফোল্ডার কাঠামো
+> **Aethermind 2026: The National Innovation Challenge** (BRAC University Computer Club)
+> **Category:** 2.2 Medical and Healthcare
+> **SDG:** Goal 3, **Target 3.8** (access to safe, effective, quality and affordable essential medicines)
+
+---
+
+## Current Status (Round 1: Static Frontend Mockup)
+
+This repository currently contains **only the static frontend mockup and documentation**, as allowed for the Round 1 preliminary submission.
+
+- There is **no backend, no database, no AI/ML model and no live API call** in this version.
+- The prescription "audit" runs on **pre-written sample data** (3 sample prescriptions). The loading steps are simulated with timers to show the intended user flow.
+- Uploading a prescription image only **previews it in the browser**. The image is not sent anywhere and is not analysed.
+- Medicine prices in the comparison table are **sample values** for demonstration, not live prices.
+- BMDC verification results are **sample data**, not a live lookup.
+
+The real backend, database and AI logic will be written **only after the build phase opens on December 11, 2026 at 12:00 PM**, in line with the rulebook (Section 5.3).
+
+## The Problem
+
+Medicine buyers in Bangladesh often cannot tell whether a prescription contains unnecessary extra medicines, whether a cheaper generic alternative exists, or which pharmacy sells a medicine at the best price. Local pharmacies are also not connected, so live stock and fair price comparison are hard to find (Rulebook example, Section 2.2: *Disconnected Pharmacies and Emergency Supply*).
+
+## What PulseRX Does
+
+| Page | What it does |
+|---|---|
+| **Home** | Introduces the platform and links to the main tools. |
+| **Verify** | Upload a prescription image or pick a sample. Shows the doctor's BMDC status, essential vs. extra medicines, a second-opinion alert and generic alternatives. |
+| **Price Compare** | Search and filter a medicine catalog (Fever and Pain, Gastric and Allergy, Antibiotic). Compares the **per-unit price** across Arogga, MedEasy and Chaldal. The category filter supports selecting several categories at once. |
+| **Ads** | Sponsored offers section and a detail popup. |
+
+**Neutral by design:** PulseRX does not sell medicine directly, so the audit has no brand or pharmacy bias.
+
+> **Medical disclaimer:** PulseRX is an information and price-comparison helper. It does not replace the direct advice or treatment of a registered doctor and does not issue or change prescriptions.
+
+## SDG Alignment
+
+- **Goal 3: Good Health and Well-being**
+- **Target 3.8:** access to safe, effective, quality and affordable essential medicines.
+- **How the product helps:** it shows the lowest per-unit price across pharmacies and suggests cheaper generic alternatives, which lowers the cost of essential medicines for patients.
+
+## Tech Stack
+
+- HTML, CSS and vanilla JavaScript (no framework, no build tool needed to run)
+- [Tailwind CSS](https://tailwindcss.com) via CDN
+- Google Fonts: Hind Siliguri, Inter, JetBrains Mono
+- Python 3 (only for the optional `build.py` helper)
+
+An internet connection is needed because Tailwind and the fonts load from CDNs.
+
+## How to Run
+
+1. Download or clone this repository.
+2. Open `index.html` in any modern browser (double-click is enough).
+
+No installation is required.
+
+## Project Structure
 
 ```
 pulserx/
-├── index.html              ← পুরো সাইট (ব্রাউজারে এটাই খুলবেন)
-├── build.py                ← partials থেকে index.html বানায় (নিচে দেখুন)
+├── index.html                 Full site (generated from src/ by build.py)
+├── build.py                   Joins src/partials into index.html
 ├── css/
-│   ├── style.css           ← মূল কাস্টম CSS (রঙ, অ্যানিমেশন)
-│   ├── polish.css          ← ভিজ্যুয়াল পরিমার্জন (ছায়া, হোভার, টাইপোগ্রাফি, হেডার, হিরো টেক্সচার)
-│   └── theme.css           ← নীল থিমের রং (সব কালো/ধূসর রং এখানে নীলাভ করা হয়েছে)
-├── js/                     ← সব JavaScript (এই ক্রমেই লোড হয়, ক্রম বদলাবেন না)
-│   ├── data-samples.js     ← ৩টি নমুনা প্রেসক্রিপশনের ডেটা
-│   ├── data-catalog.js     ← ওষুধের দামের তালিকা (দাম তুলনা পেজ)
-│   ├── state-router.js     ← অবস্থা (state) ও পেজ/ভিউ বদলানো
-│   ├── upload.js           ← প্রেসক্রিপশন আপলোড, ড্র্যাগ-ড্রপ, লক্ষণ চিপস
-│   ├── audit.js            ← অডিট লোডিং ধাপ ও রিপোর্ট তৈরি
-│   ├── compare.js          ← সার্চ, ফিল্টার ও দাম তুলনা টেবিল
-│   ├── ads-modal.js        ← বিজ্ঞাপনের ডিটেইল পপআপ
-│   ├── header-autohide.js  ← মাউস উপরে গেলে হেডার দেখানো, সরলে লুকানো
-│   └── main.js             ← পেজ লোড হলে শুরুর কাজ
+│   ├── style.css              Base custom CSS (colors, animations)
+│   ├── polish.css             Shadows, hover effects, typography, header, hero texture
+│   └── theme.css              Blue theme and PulseRX wordmark styling
+├── js/                        Loaded in this order (do not reorder)
+│   ├── data-samples.js        3 sample prescriptions
+│   ├── data-catalog.js        Sample medicine price catalog
+│   ├── state-router.js        App state and view switching
+│   ├── upload.js              Image upload, drag and drop
+│   ├── audit.js               Simulated audit steps and report
+│   ├── compare.js             Search, multi-select filter, price table
+│   ├── ads-modal.js           Ad detail popup
+│   ├── header-autohide.js     Header menu show/hide
+│   └── main.js                Startup
 ├── src/
-│   ├── index.template.html ← পেজের কাঠামো (head, script ট্যাগ)
-│   └── partials/           ← পেজের আলাদা আলাদা অংশ (HTML)
-│       ├── header.html        ← উপরের হেডার ও মেনু
-│       ├── view-home.html     ← হোম
-│       ├── view-verify.html   ← প্রেসক্রিপশন যাচাই
-│       ├── view-compare.html  ← দাম তুলনা
-│       ├── view-ads.html      ← বিজ্ঞাপন
-│       ├── ads-strip.html     ← নিচের বিজ্ঞাপন স্ট্রিপ
-│       └── footer.html        ← ফুটার + বিজ্ঞাপন পপআপ (modal)
+│   ├── index.template.html    Page skeleton
+│   └── partials/              Header, views, ads strip, footer
 └── assets/
-    ├── logo/               ← logo.png (হেডার ও ফুটারে বসানো) ও favicon.png
-    └── images/
-        ├── texture-grid.png    ← হোম ব্লকের গ্রিড টেক্সচার (আপনার দেওয়া ছবি থেকে বানানো টাইল)
-        └── theme-reference/    ← থিমের রেফারেন্স ছবি ৩টি
+    ├── logo/                  logo.png, favicon.png
+    └── images/                Texture and theme reference images
 ```
 
-## কীভাবে এডিট করবেন
+## Editing the Site
 
-**সহজ উপায় (Python ছাড়া):** সরাসরি `index.html` এডিট করুন। CSS বদলাতে `css/style.css`, JS বদলাতে `js/` এর ফাইল।
+Two ways to work (pick one and stay with it):
 
-**partials এডিট করলে:** `src/partials/` এর কোনো ফাইল বদলালে টার্মিনালে এই কমান্ড চালান, তাহলে `index.html` নতুন করে তৈরি হবে:
+1. **Edit `index.html` directly.** Simple, no Python needed.
+2. **Edit the files in `src/` and run `python3 build.py`.** This regenerates `index.html`. Any manual changes made inside `index.html` are overwritten.
+
+CSS and JS files in `css/` and `js/` are edited directly and are not touched by `build.py`.
+
+## Planned for Round 3 (Build Phase, Dec 11 to 20, 2026)
+
+These are plans and are **not implemented yet**:
+
+- Real prescription image reading (Bangla and English OCR) instead of sample data
+- Live BMDC registration check
+- Real generic-alternative and per-unit price data in a database
+- Meaningful AI logic (beyond a basic prompt wrapper), as required by the rulebook
+
+## AI and Third-Party Tool Disclosure
+
+As required by Rulebook Section 7.2:
+
+**AI tools used**
+
+- **Claude (Anthropic):** used to help write and modify the HTML, CSS and JavaScript of this project. The team gave step-by-step instructions, reviewed the results and asked for changes repeatedly until the final code was reached.
+- **[Add any other AI tool you used, e.g. for images, text, data or audio. Delete this line if none.]**
+
+**AI-generated assets**
+
+- **[Logo and images: write here if any were made with AI, and label them. Delete this line if none.]**
+
+**Third-party tools and libraries**
+
+- Tailwind CSS (CDN)
+- Google Fonts
+
+**Data note:** all prescription, doctor and price data in this version are **made-up sample data** for demonstration. No real patient data is used.
+
+## Rules Compliance Checklist (Aethermind 2026)
+
+- [x] Public GitHub repository
+- [x] Round 1 contains only a static frontend mockup and documentation (no backend, database or AI code)
+- [x] Open-source license (MIT, see below)
+- [x] AI and outside tools listed in this README
+- [ ] Repository created on or after **November 25, 2026** (confirm in the GitHub settings)
+
+## Team
+
+| Name | University | Role |
+|---|---|---|
+| [Name] | [University] | Team Leader |
+| [Name] | [University] | [Role] |
+
+**Team name:** [Team name]
+
+## License
+
+This project is released under the **MIT License**. Add a `LICENSE` file with the text below.
 
 ```
-python3 build.py
-```
-(মনে রাখবেন: এরপর `index.html` এ সরাসরি করা পরিবর্তন মুছে যাবে, তাই এক পদ্ধতিতেই কাজ করুন।)
+MIT License
 
-## লোগো যোগ করার নিয়ম
+Copyright (c) 2026 [Team name / Your name]
 
-**ধাপ ১ — ফাইল রাখুন।** লোগো `assets/logo/` ফোল্ডারে রাখুন। সহজ নাম দিন: `logo.svg` বা `logo.png`, ব্রাউজার ট্যাবের আইকনের জন্য `favicon.png`।
-(SVG সবচেয়ে ভালো, কারণ বড়-ছোট যেকোনো সাইজে ঝাপসা হয় না। PNG হলে স্বচ্ছ ব্যাকগ্রাউন্ড ভালো।)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-**ধাপ ২ — হেডারে লোগো বসান।** এখন হেডারের বাম পাশে একটা কালো বর্গাকার আইকন (ডকুমেন্ট SVG) আছে। লোগো দিতে চাইলে `src/partials/header.html` (বা সরাসরি `index.html`) এ এই অংশটা খুঁজুন:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-```html
-<span class="w-8 h-8 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center ...">
-  <svg ...> ... </svg>
-</span>
-```
-
-পুরো `<span> ... </span>` অংশটা এই লাইন দিয়ে বদলে দিন:
-
-```html
-<img src="assets/logo/logo.svg" alt="PulseRX লোগো" class="w-8 h-8 object-contain shrink-0" />
-```
-
-**ধাপ ৩ — ব্রাউজার ট্যাবের আইকন (ফেভিকন)।** `<head>` এর ভেতরে `<title>` এর নিচে যোগ করুন (`src/index.template.html` এ):
-
-```html
-<link rel="icon" href="assets/logo/favicon.png" />
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
-**ধাপ ৪ — অন্য জায়গায় লোগো (যেমন ফুটার):** একইভাবে `<img src="assets/logo/logo.svg" alt="লোগো" class="h-8" />` যেখানে দরকার সেখানে বসান।
+---
 
-**গুরুত্বপূর্ণ:**
-- পাথ সবসময় `assets/logo/...` দিয়ে শুরু হবে (`index.html` যে ফোল্ডারে আছে সেখান থেকে)।
-- ফাইলের নামের বানান ও বড়-ছোট হাতের অক্ষর হুবহু মিলতে হবে।
-- লোগো না বসানো পর্যন্ত সাইট আগের মতোই থাকবে — কিছুই বদলাবে না।
-
-## হেডার (নতুন)
-
-- হেডারের উপরের সারি — **PulseRX** আর **প্রেসক্রিপশন আপলোড করুন** বাটন — সব পেজে সবসময় স্থির থাকে।
-- নিচের মেনু (হোম / যাচাই / দাম তুলনা / বিজ্ঞাপন) কম্পিউটারে লুকানো থাকে। মাউস হেডারে নিলে মেনু নিচে নেমে আসে, সরালে লুকায়। হেডারের নিচে মাঝখানে ছোট কালো হ্যান্ডেল থাকে।
-- মোবাইল/ট্যাবলেটে মাউস নেই, তাই মেনু আগের মতোই সবসময় দেখা যায়।
-- কীবোর্ডে Tab দিলে মেনু খোলে, `Esc` চাপলে বন্ধ হয়।
-- আগের চেহারায় ফিরতে `index.html` থেকে `css/polish.css` ও `js/header-autohide.js` এর লাইন দুটো মুছে দিন।
-
-## নীল থিম ও টেক্সচার (নতুন)
-
-- রং বদলাতে `css/theme.css` এর একদম উপরের `:root` অংশ ও নিচের রংগুলো দেখুন। মূল নীল `#1F63B0`, লেখার রং গাঢ় নেভি `#0E2238`, হালকা ব্যাকগ্রাউন্ড `#F1F6FD`।
-- থিম বাদ দিতে `index.html` থেকে `css/theme.css` এর লাইনটা মুছুন — সাইট কালো-সাদায় ফিরবে।
-- হোম ব্লকের টেক্সচার: `assets/images/texture-grid.png` (আপনার গ্রিড ছবির 80×80 টাইল) + নীল দানাদার আভা (`css/polish.css` এর `.hero-intro` অংশ)।
+*Built for Aethermind 2026, hosted by the BRAC University Computer Club (BUCC).*
