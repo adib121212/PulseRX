@@ -129,46 +129,24 @@ As required by Rulebook Section 7.2:
 
 - [x] Public GitHub repository
 - [x] Round 1 contains only a static frontend mockup and documentation (no backend, database or AI code)
-- [x] Open-source license (MIT, see below)
+- [x] Open-source license (MIT)
 - [x] AI and outside tools listed in this README
 - [ ] Repository created on or after **November 25, 2026** (confirm in the GitHub settings)
 
 ## Team
 
+**Team name:** Team Syntax Surgeons
+
 | Name | University | Role |
 |---|---|---|
-| [Name] | [University] | Team Leader |
-| [Name] | [University] | [Role] |
-
-**Team name:** [Team name]
+| Abu Sufian Siam | BRAC University | Team Leader |
+| Syed Ashab Jawad Adib | Ahsanullah University of Science and Technology | Member |
+| Shahanawaz Shatil | Ahsanullah University of Science and Technology | Member |
+| Akib Al Muyeed | Ahsanullah University of Science and Technology | Member |
 
 ## License
 
-This project is released under the **MIT License**. Add a `LICENSE` file with the text below.
-
-```
-MIT License
-
-Copyright (c) 2026 [Team name / Your name]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+This project is released under the **MIT License**.
 
 ---
 
