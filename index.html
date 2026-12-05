@@ -14,10 +14,7 @@
 </head>
 <body class="bg-white text-[#0A0A0A] min-h-screen flex flex-col overflow-x-hidden selection:bg-[#0A0A0A] selection:text-white">
 
-  <!-- =====================================================================
-       টপ হেডার: বামে AetherMed | অ্যাথারমেড, ডানে আপলোড বাটন, এবং এক সারিতে
-       পাশাপাশি ৪টি লিংক ("হোম", "যাচাই", "দাম তুলনা", "বিজ্ঞাপন")
-  ====================================================================== -->
+  
   <header id="site-header" class="site-header sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-[1.5px] border-[#0A0A0A]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- প্রথম সারি: ব্র্যান্ড ও আপলোড বাটন -->
@@ -41,10 +38,9 @@
 
         <button
           type="button"
-          onclick="switchView('verify')"
           class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-[#0A0A0A] text-white font-bold text-xs sm:text-sm hover:bg-neutral-800 transition-colors shrink-0 whitespace-nowrap"
         >
-          প্রেসক্রিপশন আপলোড করুন
+          CONTACT US 
         </button>
       </div>
     </div>
@@ -429,7 +425,7 @@
               >
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded border border-current">
+                    <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0A0A0A] text-white group-hover:bg-white group-hover:text-[#0A0A0A]">
                       নমুনা ০২ • অ্যান্টিবায়োটিক সতর্কতা
                     </span>
                     <span class="font-mono-code text-xs opacity-80">Reg: A-61904</span>
@@ -649,7 +645,7 @@
 
           <article class="p-6 rounded-2xl border-[1.5px] border-[#0A0A0A] bg-white flex flex-col justify-between">
             <div>
-              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded border border-[#0A0A0A] text-[#0A0A0A]">বিজ্ঞাপন • হেলথ চেকআপ প্যাকেজ</span>
+              <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#0A0A0A] text-white">বিজ্ঞাপন • হেলথ চেকআপ প্যাকেজ</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-[#0A0A0A] mt-3">প্রিভেন্টিভ ফ্যামিলি হেলথ চেকআপ</h2>
               <p class="text-xs sm:text-sm text-[#4A4A4A] mt-2 leading-relaxed">
                 পরিবারের সদস্যদের জন্য নিয়মিত ব্লাড প্রেসার, ডায়াবেটিস, কিডনি ও ফুসফুসের প্রাথমিক স্ক্রিনিং প্যাকেজ এবং চিকিৎসক পরামর্শ।
@@ -759,12 +755,7 @@
       <div class="font-bold text-[#0A0A0A]">
         AetherMed | অ্যাথারমেড — প্রেসক্রিপশন যাচাই ও স্মার্ট ওষুধের দাম তুলনা
       </div>
-      <div class="flex flex-wrap items-center gap-5 font-bold">
-        <button type="button" onclick="switchView('home')" class="hover:text-[#0A0A0A]">হোম</button>
-        <button type="button" onclick="switchView('verify')" class="hover:text-[#0A0A0A]">যাচাই</button>
-        <button type="button" onclick="switchView('compare')" class="hover:text-[#0A0A0A]">দাম তুলনা</button>
-        <button type="button" onclick="switchView('ads')" class="hover:text-[#0A0A0A]">বিজ্ঞাপন</button>
-      </div>
+
     </div>
   </footer>
 

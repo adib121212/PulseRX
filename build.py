@@ -1,6 +1,4 @@
-#!/usr/bin/env python3
-"""src/index.template.html + src/partials/*.html  ->  index.html
-চালাতে: python3 build.py   (শুধু partials এডিট করলে দরকার)"""
+
 import re, pathlib
 base = pathlib.Path(__file__).parent
 tpl = (base / "src" / "index.template.html").read_text(encoding="utf-8")
