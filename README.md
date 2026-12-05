@@ -112,11 +112,11 @@ As required by Rulebook Section 7.2:
 **AI tools used**
 
 - **Claude (Anthropic):** used to help write and modify the HTML, CSS and JavaScript of this project. The team gave step-by-step instructions, reviewed the results and asked for changes repeatedly until the final code was reached.
-- **[Add any other AI tool you used, e.g. for images, text, data or audio. Delete this line if none.]**
+- **FOR VIDEO CLAUDE WAS USED TO HELP AND MODDIFY THE CONTENT**
 
 **AI-generated assets**
 
-- **[Logo and images: write here if any were made with AI, and label them. Delete this line if none.]**
+- **LOGO IS GENERATED WITH GEMINI**
 
 **Third-party tools and libraries**
 
@@ -135,40 +135,15 @@ As required by Rulebook Section 7.2:
 
 ## Team
 
-| Name | University | Role |
-|---|---|---|
-| [Name] | [University] | Team Leader |
-| [Name] | [University] | [Role] |
+| Name                    | University                                       | Role   |
+-----------------------------------------------------------------------------------------
+| [Abu Sufian Siam]       | [BRAC UNIVERSITY ]                               | TEAM LEADER |
+| [SYED ASHAB JAWAD ADIB] | [AHSANULLAH UNIVERSITY OF SCIENCE AND TECNOLOGY] | MEMBER |
+| [Shahanawaz Shatil]     | [AHSANULLAH UNIVERSITY OF SCIENCE AND TECNOLOGY] | MEMBER |
+| [Akib Al Muyeed]        | [AHSANULLAH UNIVERSITY OF SCIENCE AND TECNOLOGY] | MEMBER |
 
-**Team name:** [Team name]
 
-## License
-
-This project is released under the **MIT License**. Add a `LICENSE` file with the text below.
-
-```
-MIT License
-
-Copyright (c) 2026 [Team name / Your name]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+**Team name:** [Team Syntax Surgeons]
 
 ---
 
